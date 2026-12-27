@@ -1,0 +1,46 @@
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Run the full proof computation (about ten minutes) instead of the quick checks"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependencies (the pinned versions of requirements.txt)
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Digests of every shipped file
+        run: |
+          sha256sum -c --strict SHA256SUMS
+      - name: Every program compiles; no assert statement
+        run: |
+          python -I -O -m py_compile verify/*.py
+          ! grep -nE '^[[:space:]]*assert([[:space:](]|$)' verify/*.py
+      - name: Replay on a clean export (acquisition, negative control; full computation on request)
+        run: |
+          set -euo pipefail
+          export_dir="$RUNNER_TEMP/export"
+          mkdir "$export_dir"
+          git archive HEAD | tar -x -C "$export_dir"
+          cd "$export_dir"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.full }}" = "true" ]; then
+            PYTHON=python ./verify.sh
+          else
+            PYTHON=python ./verify.sh --quick
+          fi

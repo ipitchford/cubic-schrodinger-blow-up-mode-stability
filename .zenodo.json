@@ -1,0 +1,66 @@
+{
+ "title": "Full mode stability of a self-similar blowup profile for the three-dimensional cubic NLS",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> Full mode stability of a self-similar blowup profile for the three-dimensional cubic NLS.</p><p><strong>Context.</strong> The focusing cubic Schrödinger equation i u_t + Δu + |u|²u = 0 in three dimensions has solutions that blow up by concentrating a self-similar profile Q. Donninger and Schörkhuber proved such a profile exists, with a rigorous enclosure (Comm. Pure Appl. Math. 79 (2026)). Zexing Li&#x27;s theory (arXiv:2304.02078v2) gives asymptotic stability on a manifold of finite codimension; his unrestricted stability theorems are conditional on a spectral hypothesis, Assumption 1.2.</p><p><strong>Results.</strong> Theorem 1.1: for the linearized operator around the Donninger–Schörkhuber profile in Li&#x27;s spaces (Ḣ^σ)², 0 &lt; σ − 1/2 &lt; min{δ₁, 10⁻⁴}, the discrete spectrum below the essential line is exactly {0, −ib, −2ib} (phase, translation, scaling) with Riesz ranks 1, 3, 1; thus Li&#x27;s Assumption 1.2 holds at d = p = 3, with no restriction to radial perturbations. Corollary 1.2: Li&#x27;s Theorems 1.4 and 1.5 hold for this profile without a further spectral hypothesis, removing the finite-codimension restriction; the corollary rests on the Donninger–Schörkhuber theorem, Li&#x27;s theorems and the computation.</p><p><strong>Method.</strong> An energy (commutator) identity excludes spherical-harmonic degrees j ≥ 2 and confines the eigenvalues of degrees 0 and 1 to a bounded rectangle. There, the zeros of two holomorphic matching determinants are counted by a validated winding computation in Arb ball arithmetic (validated exterior graph at infinity, validated radial transfer in moving frames): windings 2 and 1. The symmetry modes account for every zero and Jordan chains are excluded. The verifier makes 1,738,225 checks (about eight minutes on one core).</p><p><strong>Scope.</strong> Not claimed: the first stability result for this profile (finite-codimension stability is Li&#x27;s; full mode stability slightly above mass criticality is Li&#x27;s arXiv:2507.11248 and arXiv:2507.11259); anything at σ = 1/2 or above the essential line; a classification of cubic profiles; a numerical radius for Li&#x27;s neighbourhoods. The Donninger–Schörkhuber enclosure and Li&#x27;s nonlinear theorems are used as published. The computation trusts FLINT/Arb and python-flint. No formal verification.</p><p><strong>Assurance.</strong> AI-assisted; computer-assisted proof. AI-assisted adversarial review: two separately written implementations of the zero count agree (windings 2 and 1); an adversarial audit of the proof and code replayed the computation and rejected deliberate breakages; two independent final audits of the paper text asked for listed fixes, all applied. A prior-art search of 27 December 2026 found no earlier proof or claim; the live Zenodo keyword search returned HTTP 403, so Zenodo was covered through DataCite. Not peer reviewed; not formally verified.</p><p><strong>Author and licence.</strong> Author: Anonymous. Everything in the package, the verifier included: CC0-1.0. The fonts embedded in the PDF keep their own licences (licences/FONTS.txt). The arXiv source of Donninger–Schörkhuber that the verifier reads is not included; verify/fetch.py acquires it and checks its SHA-256. Cited works keep their own rights.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-27",
+ "keywords": [
+  "nonlinear Schrödinger equation",
+  "self-similar blowup",
+  "mode stability",
+  "spectral stability",
+  "computer-assisted proof",
+  "ball arithmetic",
+  "interval arithmetic",
+  "winding number",
+  "Riesz projection",
+  "asymptotic stability"
+ ],
+ "notes": "Everything in the package, the verifier included: CC0-1.0. The fonts embedded in the PDF keep their own licences (see licences/FONTS.txt). The arXiv source read by the verifier is not included. Cited works keep their own rights. Not peer reviewed.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/cubic-schrodinger-blow-up-mode-stability/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/cubic-schrodinger-blow-up-mode-stability/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1002/cpa.70042",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.48550/arXiv.2304.02078",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.48550/arXiv.2507.11248",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.48550/arXiv.2507.11259",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/TC.2017.2690633",
+   "relation": "references",
+   "scheme": "doi"
+  }
+ ],
+ "doi": "10.5281/zenodo.25698402"
+}

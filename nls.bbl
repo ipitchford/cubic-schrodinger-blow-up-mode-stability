@@ -1,0 +1,49 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{BMR}
+Yakine Bahri, Yvan Martel, and Pierre Rapha{\"e}l, \emph{Self-similar blow-up profiles for slightly supercritical nonlinear {Schr{\"o}dinger} equations}, Ann. Henri Poincar{\'e} \textbf{22} (2021), no.~5, 1701--1749, \doiref{10.1007/s00023-020-01006-z}. \arxivref{1911.11457}{v1}.
+
+\bibitem{DF}
+Joel Dahn{\'e} and Jordi-Llu{\'i}s Figueras, \emph{Self-similar singular solutions to the nonlinear {Schr{\"o}dinger} and the complex {Ginzburg--Landau} equations}, 2026, \preprintref{2410.05480}{v3}.
+
+\bibitem{DSv}
+Joel Dahn{\'e} and Vladim{\'i}r {\v S}ver{\'a}k, \emph{Non-uniqueness for the complex {Ginzburg--Landau} equation}, 2026, \preprintref{2609.08985}{v2}.
+
+\bibitem{DL}
+Roland Donninger and Lorenz Lichtnecker, \emph{Self-similar blowup for mass supercritical {Schr{\"o}dinger} equations}, SIAM J. Math. Anal. \textbf{58} (2026), no.~5, 5780--5807, \doiref{10.1137/25M1807484}. \arxivref{2509.16600}{v2}.
+
+\bibitem{DS}
+Roland Donninger and Birgit Sch{\"o}rkhuber, \emph{Self-similar blowup for the cubic {Schr{\"o}dinger} equation}, Comm. Pure Appl. Math. \textbf{79} (2026), no.~8, 1831--1918, \doiref{10.1002/cpa.70042}. Numbering and data from \arxivref{2406.16597}{v3}.
+
+\bibitem{Arb}
+Fredrik Johansson, \emph{{Arb}: Efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), no.~8, 1281--1292, \doiref{10.1109/TC.2017.2690633}. \arxivref{1611.02831}{v1}.
+
+\bibitem{Li}
+Zexing Li, \emph{On stability of self-similar blowup for mass supercritical {NLS}}, 2024, \preprintref{2304.02078}{v2}.
+
+\bibitem{LiSurvey}
+\bysame, \emph{Asymptotic stability for self-similar blowup of mass-supercritical {NLS}}, S{\'e}minaire Laurent Schwartz --- EDP et applications (2025), 1--13, Expos{\'e} XVII (2024--2025). \doiref{10.5802/slsedp.181}.
+
+\bibitem{Low}
+\bysame, \emph{Mode stability for self-similar blowup of slightly supercritical {NLS}: {I}. low-energy spectrum}, 2025, \preprintref{2507.11248}{v1}.
+
+\bibitem{High}
+\bysame, \emph{Mode stability for self-similar blowup of slightly supercritical {NLS}: {II}. high-energy spectrum}, 2025, \preprintref{2507.11259}{v1}.
+
+\bibitem{MRS}
+Frank Merle, Pierre Rapha{\"e}l, and J{\'e}r{\'e}mie Szeftel, \emph{Stable self-similar blow-up dynamics for slightly {$L^2$} super-critical {NLS} equations}, Geom. Funct. Anal. \textbf{20} (2010), no.~4, 1028--1071, \doiref{10.1007/s00039-010-0081-8}. \arxivref{0907.4098}{v1}.
+
+\bibitem{PS}
+Petr Plech{\'a}{\v c} and Vladim{\'i}r {\v S}ver{\'a}k, \emph{On self-similar singular solutions of the complex {Ginzburg--Landau} equation}, Comm. Pure Appl. Math. \textbf{54} (2001), no.~10, 1215--1242, \doiref{10.1002/cpa.3006}. \arxivref{math/0007149}{v2}.
+
+\bibitem{YRZ}
+Kai Yang, Svetlana Roudenko, and Yanxiang Zhao, \emph{Blow-up dynamics in the mass super-critical {NLS} equations}, Physica D \textbf{396} (2019), 47--69, \doiref{10.1016/j.physd.2019.02.015}. \arxivref{1811.00914}{v2}.
+
+\end{thebibliography}

@@ -1,0 +1,124 @@
+{
+ "schemaVersion": "1.0",
+ "note": "Compiled at publication (27 December 2026) from Section 1.2 of the paper, from a prior-art sweep made on 27 December 2026 and from the literature checks of the AI-assisted adversarial audits. The comparison is a bounded search, not a proof of novelty. Limits: the live Zenodo keyword API returned HTTP 403 during the sweep, so Zenodo was covered through DataCite metadata and earlier queries; the exact membership of some OpenAlex citation edges could not be certified.",
+ "contributionMap": [
+  {
+   "claim": "Theorem 1.1: for the Donninger-Schoerkhuber profile of the 3D cubic NLS, the discrete spectrum of Li's linearized operator below the essential line is {0, -ib, -2ib} with Riesz ranks 1, 3, 1; Li's Assumption 1.2 holds at d = p = 3",
+   "unit": "statement",
+   "paperLocation": "abstract; Theorem 1.1",
+   "searches": [
+    {
+     "date": "2026-12-27",
+     "query": "proof or claim of Li's Assumption 1.2 (mode stability of the self-similar linearization) for the three-dimensional cubic NLS; open-set or unconditional asymptotic stability of cubic self-similar blowup; mode stability of the Donninger-Schoerkhuber profile",
+     "corpus": "arXiv (titles, abstracts and exact identifier searches for 2304.02078, 2406.16597, 2507.11248, 2507.11259), publisher pages, Crossref; citation lists of the four target papers from OpenAlex and the Semantic Scholar Graph API (about 30 identifiable citing works, each checked); GitHub code, issues and pull requests for the four identifiers; Zenodo through DataCite metadata (the live Zenodo keyword search returned HTTP 403)"
+    }
+   ],
+   "closestPriorWork": "Z. Li, arXiv:2304.02078v2: finite-codimension asymptotic stability in general, unrestricted stability conditional on Assumption 1.2; Donninger-Schoerkhuber, Comm. Pure Appl. Math. 79 (2026), p. 5 of arXiv v3: existence and the observation that Li's results give finite-codimension stability; Li, arXiv:2507.11248 and arXiv:2507.11259: full mode stability for the slightly supercritical profiles (0 < s_c small), which does not reach s_c = 1/2.",
+   "verdict": "new-in-bounded-search"
+  },
+  {
+   "claim": "Corollary 1.2: Li's Theorems 1.4 and 1.5 hold for this profile without a further spectral hypothesis, removing the finite-codimension restriction",
+   "unit": "statement",
+   "paperLocation": "Corollary 1.2",
+   "searches": [
+    {
+     "date": "2026-12-27",
+     "query": "proof or claim of Li's Assumption 1.2 (mode stability of the self-similar linearization) for the three-dimensional cubic NLS; open-set or unconditional asymptotic stability of cubic self-similar blowup; mode stability of the Donninger-Schoerkhuber profile",
+     "corpus": "arXiv (titles, abstracts and exact identifier searches for 2304.02078, 2406.16597, 2507.11248, 2507.11259), publisher pages, Crossref; citation lists of the four target papers from OpenAlex and the Semantic Scholar Graph API (about 30 identifiable citing works, each checked); GitHub code, issues and pull requests for the four identifiers; Zenodo through DataCite metadata (the live Zenodo keyword search returned HTTP 403)"
+    }
+   ],
+   "closestPriorWork": "Li, arXiv:2304.02078v2, Theorems 1.1, 1.4, 1.5 (conditional); Merle-Raphael-Szeftel, Geom. Funct. Anal. 20 (2010) and Li 2025 (slightly supercritical regime); Liu-Yang, arXiv:2612.14554: open sets of blowup data at the 3D cubic endpoint without self-similar asymptotics.",
+   "verdict": "partially-known-cited"
+  },
+  {
+   "claim": "Method: an energy (commutator) identity reducing to spherical-harmonic degrees 0 and 1 and a bounded rectangle; a validated exterior graph at infinity; validated radial transfer of planes in moving frames; Arb winding counts of holomorphic matching determinants; exclusion of Jordan chains",
+   "unit": "method",
+   "paperLocation": "Sections 3-9",
+   "searches": [
+    {
+     "date": "2026-12-27",
+     "query": "computer-assisted spectral or eigenvalue-count proofs for self-similar profiles of NLS and complex Ginzburg-Landau equations; validated winding numbers of Evans-type determinants",
+     "corpus": "as above; the related-work checks of the AI-assisted adversarial audits"
+    }
+   ],
+   "closestPriorWork": "Plechac-Sverak, Comm. Pure Appl. Math. 54 (2001), Section 4: numerical linearized stability analysis of singular CGL profiles; Dahne-Sverak, arXiv:2609.08985: computer-assisted proof of an unstable eigenvalue for a forward self-similar CGL profile; Dahne-Figueras, arXiv:2410.05480: computer-assisted existence of cubic profiles; Johansson, Arb (IEEE Trans. Comput. 66 (2017)).",
+   "verdict": "known-cited"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Z. Li, On stability of self-similar blowup for mass supercritical NLS, arXiv:2304.02078v2",
+   "usedFor": "the functional setting (1.22)-(1.23), Assumption 1.2, Lemma 4.3, Proposition 4.5, Theorems 1.4 and 1.5 and the construction (6.30)-(6.37), (7.27)-(7.39) used in Corollary 1.2",
+   "readWhat": "Sections 1, 4, 6 and 7 of v2, checked against the paper in the two final audits (quantifier order, normalization of (1.14))",
+   "date": "2026-12-27",
+   "evidenceLocator": "https://arxiv.org/abs/2304.02078v2"
+  },
+  {
+   "citation": "R. Donninger, B. Schoerkhuber, Self-similar blowup for the cubic Schroedinger equation, Comm. Pure Appl. Math. 79 (2026) 1831-1918, doi:10.1002/cpa.70042",
+   "usedFor": "the profile enclosure (Definition 1.3, Theorem 1.4) and the coefficient data of Appendix A.1; the finite-codimension observation on p. 5",
+   "readWhat": "Theorem 1.4, Appendix A.1 and the ancillary data of arXiv:2406.16597v3 (hash-checked by verify/fetch.py); p. 5",
+   "date": "2026-12-27",
+   "evidenceLocator": "https://arxiv.org/abs/2406.16597v3"
+  },
+  {
+   "citation": "Z. Li, Mode stability for self-similar blowup of slightly supercritical NLS: I and II, arXiv:2507.11248 and arXiv:2507.11259",
+   "usedFor": "the adjacent results credited in Section 1.2 and the novelty wording",
+   "readWhat": "Theorems 1.1 (I) and 1.2-1.3 (II) and their range of s_c, in the prior-art sweep",
+   "date": "2026-12-27",
+   "evidenceLocator": "https://arxiv.org/abs/2507.11259"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Nothing is asserted at sigma = 1/2 or about the spectrum above the essential line",
+   "closingQuestion": "Does mode stability hold at the endpoint sigma = 1/2?",
+   "triedOrSearched": "Section 10 of the paper",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Li's framework and the proof use sigma > 1/2; the endpoint needs a different functional setting.",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "The result concerns the profile in the Donninger-Schoerkhuber enclosure and does not classify all cubic self-similar profiles",
+   "closingQuestion": "Are there other cubic self-similar profiles, and are they mode stable?",
+   "triedOrSearched": "Section 1.2 (Dahne-Figueras); Section 10",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Uniqueness of the profile is not known; the proof works for every smooth solution in the enclosure.",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "No numerical radius for Li's neighbourhoods of initial data",
+   "closingQuestion": "Can the size of the open set in Corollary 1.2(c) be quantified?",
+   "triedOrSearched": "Section 10",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Li's nonlinear theorems are not quantitative in the constants.",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "The computation trusts FLINT/Arb, python-flint and the implementation; nothing is formally verified",
+   "closingQuestion": "Can the inequalities be checked by a formally verified interval library?",
+   "triedOrSearched": "Section 10; second independent implementation of the count (cross-check, not shipped)",
+   "estimatedCost": "weeks",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "A formal verification of the full pipeline is a separate project.",
+   "whyNotClosedNow": ""
+  }
+ ],
+ "extensionScout": {
+  "by": "Evidence Press (AI-assisted)",
+  "date": "2026-12-27",
+  "proposals": [
+   "the same method for Donninger-Lichtnecker profiles at powers near three",
+   "other (d, p) pairs and CGL profiles"
+  ],
+  "actions": [
+   "not pursued in this release"
+  ]
+ }
+}

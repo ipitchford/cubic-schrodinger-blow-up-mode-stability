@@ -1,0 +1,1319 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Anonymous},pdftitle={Full mode stability of a self-similar blowup profile for the three-dimensional cubic NLS}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hs}[1]{\dot H^{#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\I}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\vQ}{\mathbf Q}
+\newcommand{\rect}{\mathcal R}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\vct}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\urlstyle{tt}
+\newcommand{\doiref}[1]{\mbox{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}}
+\newcommand{\arxivref}[2]{\mbox{\href{https://arxiv.org/abs/#1#2}{arXiv:#1#2}}}
+\newcommand{\preprintref}[2]{\arxivref{#1}{#2}, \doiref{10.48550/arXiv.#1}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\ee}{\mathrm{ext}}
+\newcommand{\rr}{\mathrm{reg}}
+\newcommand{\tr}{\mathrm T}
+\raggedbottom
+\title[Full mode stability for the three-dimensional cubic NLS]{Full mode stability of a self-similar blowup profile for the three-dimensional cubic NLS}
+\author{Anonymous}
+\date{27 December 2026. Version 0.1.0-candidate, unrefereed.\newline \doiref{10.5281/zenodo.25698402}}
+\begin{document}
+\begin{abstract}
+We prove mode stability of the Donninger--Sch\"orkhuber self-similar
+profile for the focusing cubic Schr\"odinger equation in three space
+dimensions. Below the essential line in the homogeneous Sobolev spaces
+of Zexing Li, the phase, translation and scaling eigenvalues have
+algebraic multiplicities one, three and one and exhaust the spectrum.
+An energy identity excludes every spherical harmonic of degree at least
+two and confines the spectral search to a bounded rectangle. In the two
+remaining degrees we construct a holomorphic matching determinant and
+certify its winding by ball arithmetic. The computation uses the
+profile enclosure proved by Donninger and Sch\"orkhuber. This verifies
+Li's Assumption~1.2 at critical index $1/2$. Li's nonlinear theorems
+then give asymptotic stability for this profile without a further
+spectral hypothesis, removing the finite-codimension restriction.
+\end{abstract}
+\maketitle
+
+\section{The spectral problem and its consequences}
+
+Consider the focusing equation
+\begin{equation}\label{nls}
+ \I\partial_t u+\Delta u+|u|^2u=0,\qquad x\in\R^3 .
+\end{equation}
+A self-similar solution concentrates on the length scale
+$\sqrt{2b(T-t)}$. Its profile satisfies
+\begin{equation}\label{profile}
+ \Delta Q-Q+\I b DQ+|Q|^2Q=0,\qquad D=1+x\cdot\nabla .
+\end{equation}
+We fix the radial profile and positive parameter of
+Donninger--Sch\"orkhuber \cite[Definition 1.3 and Theorem 1.4]{DS}.
+Section~\ref{sec:input} specifies the enclosure. Our argument works for
+every smooth solution in that enclosure, without a uniqueness hypothesis.
+
+In the complex two-component formulation of \cite[(1.22)--(1.23)]{Li}, put
+\begin{equation}\label{operator}
+ \begin{aligned}
+ J&=\diag(1,-1),& V&=\mat{2|Q|^2}{Q^2}{\overline Q^{\,2}}{2|Q|^2},\\
+ L&=-\Delta I-V,& H&=-J(L+I)+\I bD .
+ \end{aligned}
+\end{equation}
+In particular the drift has the same sign in both components.
+Write $X_\nu=(\Hs{\nu}(\R^3))^2$ with norm
+$\norm{|\xi|^\nu\widehat Z}_2$ for the unitary Fourier transform.
+The realization of $H$ is described in Section~\ref{sec:domain}.
+For an isolated spectral point $z$, $P_z$ denotes its Riesz projection.
+
+\begin{theorem}[Full mode stability]\label{main}
+Let $\delta_1>0$ be as in \cite[Lemma 4.3 and Proposition 4.5]{Li}
+for \eqref{operator}. For
+\[
+ 0<\sigma-\tfrac12<\min\{\delta_1,10^{-4}\}
+\]
+we have
+\begin{align}
+ \sigma_{\rm disc}(H|_{X_\sigma})\cap
+ \{z\in\C:\Im z<b(\sigma-\tfrac12)\}
+   &=\{0,-\I b,-2\I b\},\label{spec}\\
+ (\rk P_0,\rk P_{-\I b},\rk P_{-2\I b})&=(1,3,1).\label{ranks}
+\end{align}
+These are complex ranks. Thus Assumption~1.2 of \cite{Li} holds for
+$d=p=3$, with no restriction to radial perturbations.
+\end{theorem}
+
+\subsection{What follows for the flow}
+We give the specialization of Li's conclusions, including the distinction
+between the two topologies of initial data. To fix the normalization,
+write
+\begin{equation}\label{mod}
+ \begin{aligned}
+ T&=\lambda_0^2/(2b),\qquad \lambda(t)=\sqrt{\lambda_0^2-2bt},\\
+ \gamma(t)&=-\frac{\log(1-2bt/\lambda_0^2)}{2b}-\theta_0,\\
+ \mathcal S_t f(x)&=\frac{\e^{\I\gamma(t)}}{\lambda(t)}
+       f\left(\frac{x-x_0}{\lambda(t)}\right).
+ \end{aligned}
+\end{equation}
+Here the phase is measured from time zero, as in the initial-data
+transformation \cite[(6.36)]{Li}. We explain the printed conventions
+just below.
+
+\begin{corollary}[Li, Theorems 1.4 and 1.5]\label{flow}
+For $b,Q$ as in \cite[Theorem 1.4]{DS}, the following conclusions
+of \cite{Li} hold without a further spectral hypothesis. The
+computer-assisted proof of Theorem~\ref{main} verifies Li's
+Assumption~1.2 for parts~{\rm(a)} and~{\rm(c)}.
+\begin{enumerate}
+\item[\rm (a)] \emph{Theorem 1.4.}
+For every $0<\sigma-1/2\ll1$ there exists $0<\epsilon_1\ll1$
+such that for every $\norm{\ep_0}_{\Hs{\sigma}}<\epsilon_1$ there is
+a unique $(\lambda_0,x_0,\theta_0)\in\R\times\R^3\times\R$ with
+\[
+ |\lambda_0-1|+|x_0|+|\theta_0|\lesssim\norm{\ep_0}_{\Hs{\sigma}}
+\]
+for which the solution of \eqref{nls} with $u_0=Q+\ep_0$ blows up
+at $T$ with the decomposition of \cite[(1.14)]{Li} in the normalization
+\eqref{mod} and the limits of \cite[(1.10)--(1.11)]{Li}.
+Explicitly, as $t\uparrow T$,
+\begin{equation}\label{asym}
+ \begin{aligned}
+ u(t)&=\mathcal S_t(Q+\ep(t)),&
+ \norm{\ep(t)}_{\Hs{\sigma}}&\lesssim(T-t)^{(\sigma-1/2)/2},\\
+ u(t)-\mathcal S_t Q&\longrightarrow u_*
+    &&\text{in }\Hs{\sigma},\quad u_*\in\Hs{\sigma}.
+ \end{aligned}
+\end{equation}
+\item[\rm (b)] \emph{Theorem 1.5(i).}
+Fix $0<\sigma-1/2\ll1$. For every sufficiently large $R_1$ there exists
+a Lipschitz manifold $\mathcal M=\mathcal M_{\sigma,R_1}\subset H^1$
+of finite codimension. For each initial datum in $\mathcal M$ the
+solution blows up at $T=1/(2b)$
+with the decomposition of \cite[(1.3), (1.9)]{Li}, i.e.\
+$\lambda=\sqrt{2b(T-t)}$, $x_0=0$, $\gamma=-(2b)^{-1}\log(T-t)$.
+With this phase in $\mathcal S_t$, we have $u(t)=\mathcal S_t(Q+\ep(t))$
+and, by~\cite[(1.17)--(1.20)]{Li},
+\begin{equation}\label{energyflow}
+ \begin{aligned}
+ \norm{\ep(t)}_{\Hs{\sigma}\cap\Hs{1}}&\lesssim (T-t)^{(\sigma-1/2)/2},\\
+ u(t)-\mathcal S_t Q&\longrightarrow u_*
+            &&\text{in }\Hs{\sigma}\cap\Hs{1},\\
+ u(t)&\longrightarrow u^* &&\text{in }H^{\widetilde\sigma}
+             \quad(0\le\widetilde\sigma<1/2).
+ \end{aligned}
+\end{equation}
+Here $u_*\in\Hs{\sigma}\cap\Hs{1}$ and $u^*\in H^{\widetilde\sigma}$
+for every indicated $\widetilde\sigma$. With $p_c=3$,
+\begin{equation}\label{logrates}
+ \begin{aligned}
+ \norm{u(t)}_{L^3}&\sim|\log(T-t)|^{1/3}(1+o(1)),\\
+ \norm{u(t)}_{\Hs{1/2}}&\sim|\log(T-t)|^{1/2}(1+o(1)).
+ \end{aligned}
+\end{equation}
+\item[\rm (c)] \emph{Theorem 1.5(ii).}
+There exists a nonempty open set $\mathcal O\subset H^1$ of initial
+data giving blowup at $T=\lambda_0^2/(2b)$ with the decomposition
+of part~{\rm(a)} and $|(\lambda_0,x_0,\theta_0)|\ll1$ in the convention explained below.
+For \emph{some}
+$0<\sigma-1/2\ll1$, \eqref{energyflow}--\eqref{logrates} hold with
+the corresponding modulated profile.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Normalizations in \cite{Li}]
+For clarity, the scalar factor printed in (1.14) of the cited v2, at
+$p=3$, is
+\[
+ \frac{\exp\{-\I[\log(1/(2b)-t/\lambda_0^2)/(2b)+\theta_0]\}}
+      {\sqrt{1-2bt/\lambda_0^2}} .
+\]
+Applied literally, it differs from \eqref{mod} by
+$\lambda_0\exp(\I\log(2b)/(2b))$. In the proof of Theorem~6.4,
+immediately after (6.30), Li uses the renormalized time
+$\tau(t)=-(2b)^{-1}\log(1-2bt)$. The renormalized evolution is
+autonomous. We use this clock and the phase $\tau(t)$ for the solution
+$\widetilde u$ with initial value $Q+w_0$, where $w_0$ is given by
+(6.36). The scaling, translation and phase symmetry following (6.37)
+gives
+\[
+ u(t,x)=\lambda_0^{-1}\e^{-\I\theta_0}
+ \widetilde u\bigl(t/\lambda_0^2,(x-x_0)/\lambda_0\bigr).
+\]
+This yields \eqref{mod} with $\gamma(t)=\tau(t/\lambda_0^2)-\theta_0$
+and transports the decay and convergence conclusions to the modulated
+solution. The amplitude in \eqref{mod} also appears in
+\cite[(1.12)]{High}. The constant phase must be fixed consistently
+with (6.36) for the smallness bound in (a). In particular, at
+$\ep_0=0$ the initial profile is exactly $Q$. In (b) the phase is
+instead that of \cite[(1.3)]{Li}, a fixed rotation of the initial manifold.
+
+Theorem 1.5(ii) prints $|(\lambda_0,x_0,\theta_0)|\ll1$.
+The construction around (7.39) gives parameters near $(1,0,0)$.
+The smallness stated in (c) follows by applying a fixed
+small dilation $u(t,x)\mapsto a^{-1}u(t/a^2,x/a)$ to the open set,
+which replaces the triple by $(a\lambda_0,ax_0,\theta_0)$.
+The symbol $\sim$ in \eqref{logrates} denotes two-sided comparison,
+as in (7.33)--(7.38) of \cite{Li}. No unit leading constants are implied.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{flow} assuming Theorem~\ref{main}]
+Section~\ref{sec:input} verifies (1.5)--(1.8) of \cite{Li}, including
+all the derivative estimates for Theorem~1.5. The only additional
+hypothesis in (a) and (c) is precisely \eqref{spec}--\eqref{ranks}.
+Apply Li's~Theorems~1.4 and~1.5 with $s_c=3/2-2/(p-1)=1/2$
+and the normalizations just described. In (b) we fix $\sigma$
+before constructing the manifold, as in \cite[(7.27)--(7.31)]{Li}.
+The $H^1$ open set in Li's construction is a neighborhood of a
+corrected cutoff of $Q$, see \cite[(7.28), (7.39)]{Li}.
+Indeed $Q$ itself is outside $L^2$ by its tail.
+\end{proof}
+
+\subsection{Context and method}
+Li's Theorem~1.1 gives asymptotic stability on a manifold of finite codimension,
+as Donninger and Sch\"orkhuber explicitly observed for their solution
+\cite[p.~5]{DS}. The issue is whether adjusting the symmetry parameters
+accounts for \emph{every} unstable direction. An extra generalized
+eigenvector at a known eigenvalue would already obstruct this conclusion.
+
+Merle, Rapha\"el and Szeftel \cite{MRS} proved stable self-similar
+dynamics slightly above mass criticality. Bahri, Martel and Rapha\"el
+\cite{BMR} constructed profiles in that regime. Li's low- and high-energy
+results \cite[Theorem 1.1]{Low}, \cite[Theorems 1.2--1.3]{High}
+address mode stability and its consequences there, with $1\le d\le10$
+for the combined result. Their smallness hypotheses on $s_c$ do not
+supply the conclusion at $s_c=1/2$. Li's survey
+\cite[Theorem 1.6, Remark 1.10 and \S2.2]{LiSurvey} discusses both the
+slightly supercritical result and the general finite-codimensional
+theory. Donninger and Lichtnecker \cite{DL} extended the profile
+construction in three dimensions to powers near three.
+
+At the cubic exponent,
+Plech\'a\v c and \v Sver\'ak \cite[\S4]{PS} developed a numerical
+linearized stability analysis in the Ginzburg--Landau setting.
+For mass-supercritical NLS, Yang, Roudenko and Zhao \cite{YRZ}
+studied convergence to the candidate profile $Q_{1,0}$ numerically
+by dynamic rescaling.
+Dahn\'e and Figueras \cite[Theorem 1.3 and Remark 1.7]{DF} gave
+independent existence results for cubic profiles and discussed numerical
+evidence on stability. No identification between different constructions
+is needed here. A related computer-assisted spectral argument by
+Dahn\'e and \v Sver\'ak \cite{DSv} proves existence of an unstable
+eigenvalue for a \emph{forward} self-similar profile of the complex
+Ginzburg--Landau equation at specific parameter values.
+
+Our proof first uses a commutator identity to control the whole
+half-plane, including the narrow strip above the real axis.
+Section~\ref{sec:angular} reduces the problem to two radial systems.
+Sections~\ref{sec:graph}--\ref{sec:count} count zeros of two holomorphic
+determinants. A growing fundamental matrix can amplify even a small
+uncertainty in the profile. We instead enclose a plane in moving
+coordinates, keeping the phase of each change of basis. The symmetry
+solutions exhaust the zero counts, and a differentiation argument in
+Section~\ref{sec:rank} excludes Jordan chains.
+
+\section{Profile input and regularity}\label{sec:input}
+
+Write $r=|x|$, $t=r/(1+r)$ in radial estimates, $y=2t-1$ and
+$\alpha=1+\I/b$. In \cite{DS} let $P_*(y)=\sum_{k=0}^{50}c_k T_k(y)$,
+where $T_k(\cos\theta)=\cos(k\theta)$ and the complex rational
+coefficients are those of Appendix~A.1. Define
+\[
+ b_*=\frac{772201763088846}{841768781900003},\qquad
+ \kappa(b)=\frac{2\I b}{1-\I b}P_*'(1)-P_*(1).
+\]
+We take as a published input the existence of a smooth solution of
+\eqref{profile} with
+\begin{equation}\label{ds}
+ \begin{aligned}
+ |b-b_*|&\le10^{-10},&
+ Q(r)&=(1+r)^{-\alpha}\big[P_*(y)+\kappa(b)+g(r)\big],\\
+ \norm{g}_\infty+2\norm{rg'}_\infty&\le e_0,& e_0&=1.2\cdot10^{-6}.
+ \end{aligned}
+\end{equation}
+In particular $0.917<b<0.918$. The profile equation follows also by
+substitution of the solution in \cite[Theorem 1.4]{DS} into \eqref{nls}.
+Throughout, $Q_0$ sets $g=0$ at the \emph{same} $b$ unless explicitly
+stated otherwise. The estimates allow the two errors in \eqref{ds}
+independently at their respective upper bounds.
+
+\begin{lemma}\label{decay}
+The profile never vanishes. For a complex $c\ne0$,
+$r^{1+\I/b}Q(r)\to c$ as $r\to\infty$. For every integer $k\ge0$,
+$Q^{(k)}(r)=O_k(r^{-1-k})$ at infinity.
+\end{lemma}
+\begin{proof}
+The pointwise estimate $(1+r)|Q|>1.424$ is proved directly from
+\eqref{ds} in Lemma~\ref{radial} below. For $u=rQ$, \eqref{ds} implies
+$u=O(1)$, $u'=O(r^{-1})$, and \eqref{profile} reads
+\begin{equation}\label{uode}
+ u''+\I br u'-u=-r^{-2}|u|^2u .
+\end{equation}
+Hence
+$(r^{\I/b}u)'=(\I/b)r^{\I/b-1}(u''+r^{-2}|u|^2u)$.
+Integrating the $u''$ term by parts gives an endpoint of size
+$O(r^{-2})$ and an integrand of size $O(r^{-3})$. The other integrand
+has the same bound, proving convergence. The lower bound gives $|c|>0$.
+
+Here is a direct verification of the higher derivative requirement in
+\cite[(1.8)]{Li}. Suppose $u^{(m)}=O(r^{-m})$ through $m=k\ge1$.
+For $v=u^{(k)}$ differentiation gives
+\[
+ v''+\I brv'+(\I bk-1)v=f_k,\qquad
+ f_k=-\partial_r^k(r^{-2}|u|^2u)=O(r^{-k-2}).
+\]
+The equation differentiated $k-1$ times gives the preliminary bound
+$v'=O(r^{1-k})$. Set $\beta_k=-k-\I/b$ and $A=v'-\beta_kv/r$. Then
+\[
+ A'+(\I br+\beta_k/r)A=f_k-\beta_k(\beta_k-1)v/r^2.
+\]
+The integrating factor $\e^{\I br^2/2}r^{\beta_k}$ has modulus $r^{-k}$,
+so its product with $A$ vanishes at infinity. Integration from infinity
+yields $|A|\lesssim r^k\int_r^\infty s^{-2k-2}\,\dd s=O(r^{-k-1})$.
+This proves the next derivative bound and closes the induction.
+\end{proof}
+
+\section{Operator domain and energy identity}\label{sec:domain}
+We use the inner product linear in its second argument.
+For $0\le\nu\le1$, take $H_0=-J(-\Delta+1)+\I bD$ on $X_\nu$.
+Under the unitary map
+$\widehat Z(\e^s\omega)\mapsto\e^{(3/2+\nu)s}\widehat Z(\e^s\omega)$
+to $L^2(\R\times\mathbb S^2;\C^2)$ the expression is
+\begin{equation}\label{free}
+ -\I b\partial_s-J(\e^{2s}+1)+\I b(\nu-1/2).
+\end{equation}
+Multiplication by $\exp(\I J(\e^{2s}/2+s)/b)$ conjugates the constant
+coefficient operator to \eqref{free}. Its domain before multiplication
+consists of functions with one weak $s$ derivative in $L^2$. Smooth data
+compactly supported in $s$ are a core by cutoff and mollification in
+$s$ and smoothing on the sphere. Undoing the changes gives a core of
+smooth Fourier data on compact annuli. Both graph components converge in
+tempered distributions since $\nu<3/2$. Thus the differential expression
+holds even through zero frequency. Conversely, if the distributional
+graph belongs to $X_\nu\times X_\nu$, testing on annuli gives the weak
+derivative condition on the whole cylinder. This identifies the maximal
+domain.
+
+The shift in \eqref{free} is precisely that of \cite[(2.44)]{Li} after
+subtracting $\I b s_c$. Multiplication by $JV$ is bounded on $X_0$ and
+on $X_1$ by the product rule, $|\nabla V|\lesssim\br{x}^{-3}$ and Hardy's
+inequality. Interpolation gives boundedness on $X_\nu$.
+Thus $H=H_0+JV$ has the same domain and core as $H_0$.
+This is the closed realization in \cite[Lemma 4.4]{Li}, with the same
+free resolvent and bounded perturbation. Conditions (1.24) and (4.1)
+there hold with decay exponent two by Lemma~\ref{decay}.
+We use \cite[Proposition 4.5]{Li} for the essential line
+$\Im z=b(\sigma-1/2)$ and the discrete spectrum with finite-rank Riesz
+spaces off it. In what follows $\sigma$ is in the range of
+Theorem~\ref{main}.
+
+\begin{lemma}\label{regularity}
+Every member of a Jordan chain in $X_\sigma$ at $\Im z<b(\sigma-1/2)$
+is smooth and belongs to $X_1$. If $\Im z<-b/2$, an eigenvector also
+belongs to $X_0$.
+\end{lemma}
+\begin{proof}
+Write $(H-z)Z=Y$, where $Y$ is zero or the preceding chain member.
+Local elliptic regularity after multiplying by $J$ gives smoothness by
+induction. On a shell $A_R=\{R<|x|<2R\}$, $R\ge1$, with $A_R^*$
+enlarged by factors of two on each side,
+\[
+ \norm{\nabla Z}_{L^2(A_R)}
+ \lesssim_z R\norm{Z}_{L^2(A_R^*)}+\norm{Y}_{L^2(A_R^*)}.
+\]
+Indeed test the Laplacian equation with a squared shell cutoff times $Z$.
+The drift costs $O(R)$ times a product of the local norms of $Z$ and
+the cutoff gradient field, and the cutoff derivative costs $O(R^{-1})$.
+Young's inequality absorbs half the gradient square. Sobolev embedding
+in $L^{6/(3-2\sigma)}$ bounds the two undifferentiated norms by
+$O(R^\sigma)$. Hence $VZ\in H^1$ since the largest derivative term
+has shell norm $O(R^{\sigma-1})$, square summable on dyadic shells.
+
+Below the line at index $\nu$, the free inverse is
+\[
+ (H_0-z)^{-1}=-\I\int_0^\infty \e^{\I t(H_0-z)}\,\dd t .
+\]
+By \eqref{free} the integrand norm is
+$\exp[-t(b(\nu-1/2)-\Im z)]$. In the original Fourier variables the
+translation in $s$, its weight and phase are independent of the choice
+of norm. Thus on the intersection of two spaces the truncated integrals
+agree, and so do their distributional limits when $z$ lies below both
+lines. Apply this at $\nu=\sigma,1$ to $Y-JVZ$, inductively using
+$Y\in X_1$. For the last assertion use $\nu=\sigma,0$ and $Y=0$.
+\end{proof}
+
+\begin{proposition}[Energy identity]\label{energy}
+Let $HZ=zZ$ with $Z\in X_\sigma$, $\Im z<b(\sigma-1/2)$, and put
+$\tau=-2\Im z$, $G=\norm{\nabla Z}_2^2$. Then
+\begin{equation}\label{identity}
+ (b+\tau)G=\tau\br{Z,VZ}+b\br{Z,BZ},\qquad
+ B=-V-rV'-\frac{\I}{b}[J,V].
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take twice the real part of the pairing of $\chi_R LZ$ with
+$\I HZ=-\I JLZ-\I JZ-bDZ=\I zZ$. Here $\chi_R=\chi(x/R)$ is real,
+smooth, one on the unit ball before scaling and zero outside the ball
+of radius two. The $JLZ$ term vanishes pointwise in the real part.
+After integration by parts and passage to the limit, the other
+pairings are
+\begin{align*}
+ 2\Re\br{LZ,\I zZ}&=\tau(G-\br{Z,VZ}),\\
+ 2\Re\br{LZ,-\I JZ}&=-\I\br{Z,[J,V]Z},\\
+ 2\Re\br{LZ,DZ}&=G+\br{Z,(V+rV')Z}.
+\end{align*}
+The displayed expressions on the left denote cutoff limits. For the
+last line use $\nabla DZ=(2+x\cdot\nabla)\nabla Z$ and integrate
+$x\cdot\nabla$ on $|\nabla Z|^2$ and $Z^*VZ$, using $\operatorname{div} x=3$.
+Terms from $\nabla\chi_R$ are bounded by a constant depending on $z$
+times $\int_{A_R}(|\nabla Z|^2+|Z|^2/r^2)\,\dd x$, since
+$r|\nabla\chi_R|\lesssim1$ and $V=O(r^{-2})$.
+This tends to zero by Lemma~\ref{regularity} and Hardy.
+In particular no global norm of $\Delta Z$ is needed.
+Combining the three lines proves \eqref{identity}, also at $\tau=0$.
+\end{proof}
+
+\section{Angular exclusion and spectral bounds}\label{sec:angular}
+
+For a matrix $A$ let $\norm A_\infty$ denote the maximum absolute
+row sum. For Hermitian matrices write $\lambda_+$ and $\lambda_-$
+for the largest and smallest eigenvalues. All tabulated bounds below
+are rounded outwards.
+
+\begin{lemma}[Radial estimates]\label{radial}
+For $W=V,B$ the following are strict upper bounds.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & $V$ & $B$\\
+\midrule
+$(1+r^2)\lambda_+(W)$ & 10.960 & 9.837\\
+$r^2\lambda_+(W)$ & 7.089 & 8.168\\
+$r^2\lambda_+(W)$ for $r\ge32$ & 6.109 & 6.166\\
+\bottomrule
+\end{tabular}
+\end{center}
+Also $(1+r)|Q|>1.424$, $|Q|^2<3.559$, and
+$r^3\norm{V'}_\infty<19.191$. These bounds include the approximant.
+\end{lemma}
+\begin{proof}
+We detail the interval calculation in \texttt{bounds.py}. Put
+$q=(1+r)^\alpha Q$, $d=(1+r)^\alpha rQ'$. Then
+\[
+ q=P_*(2t-1)+\kappa(b)+g,\qquad
+ d=2t(1-t)P_*'(2t-1)+rg'-\alpha tq .
+\]
+After extracting $(1+r)^{-2}$ and removing the phase
+$\e^{-2\I\log(1+r)/b}$ from the upper off-diagonal entry,
+the first rows of $V,B$ become
+\begin{equation}\label{rows}
+ \begin{aligned}
+ V &: \quad (2|q|^2,\ q^2),\\
+ B &: \quad (-2|q|^2-4\Re(\bar qd),\ -q^2-2qd-2\I q^2/b).
+ \end{aligned}
+\end{equation}
+The diagonals agree and phase removal is unitary conjugation.
+For either row $(a,c)$ the upper eigenvalue is $a+|c|$.
+Multiply by $t^2+(1-t)^2$ or $t^2$ for the corresponding weights.
+The derivative bound uses $6t^2|q||d|$.
+
+Use $2^{14}$ equal closed cells of $[0,1]$, including every cell
+meeting $[32/33,1]$ for the last row. At the midpoint of the $y$ interval
+evaluate $P_*,P_*'$ by the Chebyshev recurrence, with
+$T_k'=kU_{k-1}$ for the second-kind polynomials $U_{k-1}$.
+For radius $\rho$ add errors $D_1\rho,D_2\rho$ respectively, where
+\[
+ D_1=\sum k^2|c_k|<12,\qquad
+ D_2=\tfrac13\sum k^2(k^2-1)|c_k|.
+\]
+Indeed $U_{k-1}(\cos\theta)=\sin(k\theta)/\sin\theta$ is a sum of
+cosines with nonnegative coefficients. This gives the first derivative
+bound at $1$ and, by a second differentiation of $T_k$ in the polynomial
+variable, the second derivative bound $T_k''(1)=k^2(k^2-1)/3$.
+The error discs for $g,rg'$ are enclosed in coordinate squares of
+half-widths $e_0,e_0/2$. The same inequalities suffice on the last
+cell without evaluating a phase at infinity. Comparing the interval
+endpoints gives the asserted strict inequalities.
+\end{proof}
+
+\subsection{A matrix comparison for the second harmonic}
+Use a normalized spherical harmonic of degree $j$ and suppress its
+angular variable. For the radial coefficient $Z_j$ write
+$Z_j(r)=r^{-1/2}v(x)$, $x=\log r$. Then
+\begin{equation}\label{logs}
+ \begin{aligned}
+ G_j&=\int_{\R}\big(|v'|^2+(j+1/2)^2|v|^2\big)\,\dd x,\\
+ \br W_j&:=\br{Z_j,WZ_j}=\int_{\R}v^*r^2Wv\,\dd x .
+ \end{aligned}
+\end{equation}
+The first identity follows by expanding $|v'-v/2|^2$ and adding
+$j(j+1)|v|^2$. Both identities extend from compactly supported tests
+away from zero by density and Hardy's inequality.
+
+\begin{lemma}\label{compare}
+For every $j\ge2$ and $W=V,B$,
+\[
+ G_j-\br W_j\ge0.01\norm v_2^2,\qquad
+ \br W_j\le \frac{9}{9.01}G_j .
+\]
+\end{lemma}
+\begin{proof}
+The scalar angular constant $25/4$ at $j=2$ is smaller than the
+upper bounds on $r^2\lambda_+(W)$. To retain the radial derivative
+put $M=25I/4-r^2W$. For a bounded piecewise smooth Hermitian matrix $S$
+one has
+\begin{equation}\label{square}
+ \int (|v'|^2+v^*Mv)\,\dd x
+ =\int |v'-Sv|^2\,\dd x+\int v^*(M-S'-S^2)v\,\dd x
+\end{equation}
+with distributional derivative at jumps.
+
+On $[\log(1/4),\log32]$ construct a linear spline with $2^{15}$
+equal steps of length $h=7\log(2)/2^{15}$, beginning at $2I$.
+Every knot has the form $\mat{a}{c}{\bar c}{a}$.
+Enclose $M$ on each step using \eqref{rows}, restoring the off-diagonal
+phase and compactifying the two radial endpoints separately.
+For a left knot $S_i$ propose the next by taking entrywise dyadic
+midpoints of the Euler expression
+\[
+ S_i+h\big(\operatorname{mid} M-S_i^2-0.05I\big).
+\]
+The proof uses the resulting dyadics as exact numbers. It encloses all
+entries of $S$ by the hull of the endpoint entries and takes the actual
+slope $(S_{i+1}-S_i)/h$. The lower eigenvalue of the residual is
+its diagonal minus the off-diagonal modulus. The following strict
+lower bounds are checked in \texttt{bounds.py}.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & $V$ & $B$\\
+\midrule
+$\lambda_-(M-S'-S^2)$ on all steps & 0.04456 & 0.01233\\
+$\lambda_-(S(\log32-))$ & 0.735 & 0.521\\
+\bottomrule
+\end{tabular}
+\end{center}
+Extend $S$ by $2I$ to the left and zero to the right. The smooth
+residual is bounded below there by $25/4-11/16-4$ and $25/4-6.166$
+respectively, by Lemma~\ref{radial}. The jump contributes
+$+v(\log32)^*S(\log32-)v(\log32)$ to \eqref{square}.
+This proves the first bound at degree two. Increasing $j$ only
+increases the left side. Finally $\br W_j\le9\norm v_2^2$ by
+Lemma~\ref{radial}, so $G_j\ge(1+0.01/9)\br W_j$.
+\end{proof}
+
+\begin{proposition}\label{reduction}
+Any eigenvector below the essential line has components only in
+degrees zero and one. Its eigenvalue lies in the interior of
+\[
+ \rect=[-24,24]+\I[-33/8,1/8].
+\]
+\end{proposition}
+\begin{proof}
+Orthogonal projections onto single spherical harmonics preserve the
+domain and commute with $H$. Indeed they act on Fourier angles as
+well, preserve the core in Section~\ref{sec:domain} and commute with
+radial multiplication in physical space. Apply \eqref{identity} to
+a nonzero projected eigenvector. For $j\ge2$ and $\tau\ge0$,
+Lemma~\ref{compare} bounds the right side by
+$(9/9.01)(b+\tau)G_j$, which is impossible.
+If $-2b\,10^{-4}<\tau<0$, use $V\ge0$ to drop the first term on the
+right. This would give $1-2\cdot10^{-4}<9/9.01$, again impossible.
+
+Put $f=(1+r^2)^{-1}$, $F=\int f|Z|^2$. By the same split and
+Lemma~\ref{radial}, $G\le11F/(1-2\cdot10^{-4})<11.01F$.
+Take the real part of $\br{fZ,HZ}=zF$. The off-diagonal terms of
+$JV$ are skew-Hermitian. Integration by parts gives
+\[
+ \begin{aligned}
+ F\Re z&=-\int f(\nabla Z)^*J\nabla Z+\Re\br{fZ,\I b\,x\cdot\nabla Z}\\
+ &\quad+\int f\left(\frac{\Delta f}{2f}-1+2|Q|^2\right)Z^*JZ ,
+ \end{aligned}
+\]
+with summation over the gradient components. Here
+$\Delta f/(2f)=(r^2-3)/(1+r^2)^2$ lies between $-3$ and $1/16$,
+so the coefficient in parentheses has modulus less than $7.2$.
+The last integral is therefore bounded by $7.2F$ in modulus.
+The drift pairing is at most $b\sqrt{FG}$ in modulus since $r^2 f\le1$.
+Consequently
+\[
+ |\Re z|<11.01+7.2+0.918\sqrt{11.01}<21.257 .
+\]
+If $\Im z<-b/2$, Lemma~\ref{regularity} permits the unweighted
+imaginary part. The drift contributes $-b\norm Z_2^2/2$ and the
+off-diagonal contribution is bounded by $\sup |Q|^2\norm Z_2^2$.
+Thus $\Im z\ge-b/2-\sup |Q|^2>-4.059$.
+The cutoff errors are controlled as in Proposition~\ref{energy},
+with an additional $L^2$ shell integral for the unweighted drift.
+The other case $\Im z\ge-b/2$ already gives the lower bound, and
+$\Im z<b\,10^{-4}<1/8$ finishes the proof.
+\end{proof}
+
+\section{The plane at infinity}\label{sec:graph}
+Fix one scalar harmonic of degree $j=0$ or $1$. Put $\ell=j(j+1)$,
+$U=rZ_j$. The equation is
+\begin{equation}\label{radode}
+ U''=(I+zJ+\ell I/r^2-V)U-\I bJrU'.
+\end{equation}
+We need an exterior condition that varies holomorphically even across
+the essential line. The energy class here means
+$U/r,U'\in L^2((R,\infty),\dd r)$, with $R=24$.
+It contains the exterior restrictions of $X_1$ fields by Hardy.
+
+\begin{proposition}\label{exterior}
+For $z$ in a neighborhood of $\rect$, the exterior energy solutions
+of \eqref{radode} are precisely the solutions of $U'=KU$, where $K$
+is holomorphic in $z$ and
+\begin{equation}\label{asymK}
+ K(r,z)=-\I(J+zI)/(br)+O(r^{-3}).
+\end{equation}
+At $R$ the explicit approximation $D+T$ below has operator norm error
+less than $0.000379$ for $j=0$ and $0.000405$ for $j=1$, uniformly
+on $\rect$. The exterior matrix with $U(R)=I$ also has finite exterior
+energy after differentiation in $z$.
+\end{proposition}
+
+\begin{proof}
+In this section $D$ denotes the slow diagonal root, indexed by
+$\epsilon=\pm1$. Use the square root with positive real part and set
+\begin{equation}\label{root}
+ \begin{aligned}
+ d_\epsilon&=\sqrt{1-4(1+\epsilon z)/(br)^2},&
+ D_\epsilon&=-\I\epsilon br(1-d_\epsilon)/2,\\
+ H_{\epsilon\eta}&=\I b\epsilon r+D_\epsilon+D_\eta .
+ \end{aligned}
+\end{equation}
+The array $H_{\epsilon\eta}$ in this section acts entrywise.
+In particular $D^2+\I bJrD=I+zJ$. For entrywise division by this
+array, write
+\begin{equation}\label{expan}
+ T=(\ell I/r^2-V-D')/H,\qquad
+ P=-T_0'/H,\qquad K=D+T+P+W,
+\end{equation}
+where $T_0$ uses $V_0=V(Q_0)$, and primes are radial derivatives.
+Substituting into $K'+\I bJrK+K^2=I+zJ+\ell I/r^2-V$ gives
+\begin{equation}\label{W}
+ W'+H\circ W=-(T'-T_0')-P'-(T+P+W)^2.
+\end{equation}
+Here $\circ$ denotes entrywise multiplication, while the square is
+ordinary matrix multiplication. The correction $P$ removes $T_0'$.
+Consequently only the explicit approximant needs two derivatives.
+
+\smallskip
+\noindent\emph{Bounds for the integral equation.}
+Replace the right side of \eqref{W} by $-\mathcal F(W)$ and solve
+\[
+ W_{\epsilon\eta}(r)=\int_r^\infty
+ \exp\left(\int_r^s H_{\epsilon\eta}(v)\,\dd v\right)
+ \mathcal F(W)_{\epsilon\eta}(s)\,\dd s .
+\]
+On a spectral box containing the parameter values of interest take
+$C\ge\max |1\pm z|$ and $y_+\ge\max(0,\Im z)$ throughout. Put
+\[
+ d=\sqrt{1-4C/(bR)^2},\qquad p=2y_+/(bd).
+\]
+We check $d>0$. Since $\Re d_\epsilon\ge d$ and
+$\Re D_\epsilon=\Im z/(br\Re d_\epsilon)$, the exponential has modulus
+at most $(s/r)^p$. The following bounds use the row norm and apply
+pointwise for every $b$ allowed by \eqref{ds}. A constant of order
+$k$ bounds $r^k$ times the indicated norm.
+
+Rationalizing the root gives the order-one bound $A$ for $D$.
+The first three derivatives of the quadratic equation have the
+common divisor $2D_\epsilon+\I b\epsilon r$ of modulus at least
+$bdr$. This gives constants $E,F,G_3$ of orders two, three, four for
+$D',D'',D'''$, respectively,
+\begin{equation}\label{dconst}
+ \begin{aligned}
+ A&=\frac{2C}{b(1+d)},& E&=A/d,\\
+ F&=\frac{2E(b+E/R^2)}{bd},&
+ G_3&=\frac{(3b+6E/R^2)F}{bd}.
+ \end{aligned}
+\end{equation}
+Thus $|H_{\epsilon\eta}|\ge\gamma r$ and $|H_{\epsilon\eta}'|\le h$
+with $\gamma=b-2A/R^2$ and $h=b+2E/R^2$.
+
+Since $\norm V_\infty=3|Q|^2=\lambda_+(V)$,
+Lemma~\ref{radial} gives order-one bound $q_*=\sqrt3$ for both
+$Q,Q_0$. Differentiating $Q_0$ gives bounds of orders two and three
+for $Q_0',Q_0''$,
+\begin{align*}
+ q_1&=|\alpha|q_*+2D_1/(1+R),\\
+ q_2&=|\alpha(\alpha+1)|q_*+4|\alpha+1|D_1/(1+R)
+          +4D_2/(1+R)^2 .
+\end{align*}
+The product rule gives $G_2=6(q_1^2+q_*q_2)$ of order four for
+$V_0''$. For $V-V_0$ and $V'-V_0'$ use orders two and three with
+\[
+ v=6q_*e_0,\qquad v_1=6e_0\big(q_1+q_*(|\alpha|+1/2)\big).
+\]
+Indeed $r^2|(Q-Q_0)'|\le e_0(|\alpha|+1/2)$.
+In the differentiated product put the derivative on $Q_0$ in terms
+containing $Q-Q_0$, and use $Q$ in terms containing $(Q-Q_0)'$.
+
+Differentiate $H\circ T$ and $H\circ P$ in \eqref{expan}.
+Using $9,40$ for the order-two and order-three bounds on $V,V'$
+and their approximants gives the following constants.
+\begin{equation}\label{constants}
+ \begin{aligned}
+ t_3&=(\ell+9+E)/\gamma,\qquad u_4=(2\ell+40+F+ht_3)/\gamma,\\
+ u_5&=(6\ell+G_2+G_3+2hu_4+2Ft_3/R^2)/\gamma,\\
+ a_4&=(v_1+hv/\gamma)/\gamma,\qquad P_5=u_4/\gamma,\\
+ P_6&=(u_5+hP_5)/\gamma .
+ \end{aligned}
+\end{equation}
+The subscripts indicate orders. Here $t_3,u_4$ bound $T,T'$ and
+their nominal counterparts, $u_5$ bounds $T_0''$, $a_4$ bounds
+$T'-T_0'$ and $P_5,P_6$ bound $P,P'$. For example the last term
+in the numerator of $u_5$ comes from $H''\circ T_0$.
+
+\smallskip
+\noindent\emph{Contraction and holomorphy.}
+Set $S=t_3+P_5/R^2$. An integrand bounded by $s^{-k}(s/r)^p$
+integrates to $r^{1-k}/(k-1-p)$ for $k>1+p$. Thus on the ball
+$\sup_{r\ge R} r^3\norm W_\infty\le w$ it suffices that $\gamma>0$,
+$p<3$ and
+\begin{equation}\label{balls}
+ \Phi(w):=\frac{a_4}{3-p}+
+      \frac{P_6+(S+w)^2}{R^2(5-p)}<w,\qquad
+ \frac{2(S+w)}{R^2(5-p)}<1.
+\end{equation}
+The first bound maps the ball into itself. The second bounds the
+Lipschitz constant by expanding the difference of the two squares.
+In \texttt{matching.py} the routine \texttt{tail} takes an upper
+endpoint of $2\Phi(0)$ for $w$, then verifies both tests.
+On the filled rectangle, it uses the single complex box
+$(0\pm24)+\I(-2\pm17/8)$. The two upper bounds for $\Phi(w)$ are
+$1.757,1.891$ respectively. Including $P$ and converting row norm to
+operator norm gives
+\[
+ \norm{K(R)-(D+T)(R)}_{\op}
+ \le \sqrt2\,\frac{w+P_5/R^2}{R^3}.
+\]
+Evaluation yields the stated uniform errors.
+
+The strict tests persist in a neighborhood of the box with the same
+ball radius. The integral is locally uniformly convergent on holomorphic
+iterates, and contraction gives holomorphic dependence of the limit.
+For smaller spectral sets we repeat the bounds on local boxes to reduce
+the enclosure. On overlaps the two solutions coincide. Indeed each
+satisfies the integral equation, and on $r\ge R'$ the bound for their
+difference has a factor $O((R')^{-2})$ using the larger decay constant
+and the same exponent $p<3$ for both. Take $R'$ large and then use ODE
+uniqueness back to $R$. This gives a single graph, including for local
+boxes that extend beyond the contour.
+
+\smallskip
+\noindent\emph{Energy condition.}
+Expansion of \eqref{root} gives \eqref{asymK}. For any solution set
+$A_1=U'-KU$. Then $A_1'=-(\I bJr+K)A_1$. If $A_1$ is nonzero, its
+logarithmic norm derivative is $-\Im z/(br)+O(r^{-3})$, since
+$\I bJr$ is skew-Hermitian. Thus $|A_1|\asymp r^{-\Im z/b}$, which
+is incompatible with $A_1\in L^2(\dd r)$ when $\Im z\le b/2$.
+Exterior energy would give this integrability. Conversely, on the
+graph the same norm argument yields $U=O(r^{\Im z/b})$ and
+$U'=O(r^{-1+\Im z/b})$. These estimates give exterior energy locally
+uniformly for $\Im z<b/2$, a strict inequality throughout $\rect$.
+Cauchy's estimate on slightly larger parameter discs gives the same
+integrability for the spectral derivatives of the normalized matrix.
+\end{proof}
+
+\section{A holomorphic matching determinant}\label{sec:matching}
+
+\subsection{Regular data}
+At the origin put $y=r^{-j-1}U$ for a matrix of two solutions.
+The regular normalization is $y(0)=I$, $y'(0)=0$, and
+\begin{equation}\label{regular}
+ y''+\frac{2(j+1)}{r}y'
+   =(I+zJ-V-\I b(j+1)J)y-\I bJr y'.
+\end{equation}
+Set $r_0=2^{-10}$, $a=r_0^2/(2j+3)$,
+$m=1+|z|+11+b(j+1)$. Integrate the equation for
+$(r^{2j+2}y')'$ from zero and recover $y$ by one more integration.
+For $d_0=r_0^2\sup_{0<r\le r_0}\norm{y'(r)/r}_{\op}$,
+\begin{equation}\label{regbound}
+ \sup\norm{y-I}_{\op}\le d_0/2,\qquad
+ d_0\le a\{m+(m/2+b)d_0\}.
+\end{equation}
+Here $\norm{V}_{\op}<11$ by Lemma~\ref{radial}. The corresponding
+difference estimate has factor $a(m/2+b)<1$ on the parameter sets
+used below. Iteration for the continuous unknown $y'/r$ gives a unique
+regular matrix holomorphic in $z$. A smooth field projected onto a
+degree-$j$ harmonic starts with $r^j$ times a constant vector, with
+next term $O(r^{j+2})$ by Taylor expansion and parity. The same
+uniqueness therefore selects this plane for eigenvectors.
+
+\subsection{Normalization of the determinant}
+Let $F_-(r,z)$ be the matrix $U$ just obtained divided by the fixed
+positive number $r_0^{j+1}$, and $F_+(r,z)$ the solution normalized by
+$U(R)=I$, $U'(R)=K(R,z)$. At $r_m=2$ put
+\begin{equation}\label{det}
+ \cM_j(z)=
+ \left.\mat{F_-}{F_+}{\partial_r F_-}{\partial_r F_+}\right|_{r_m},
+ \qquad \cE_j(z)=\det\cM_j(z).
+\end{equation}
+Ordinary finite-interval evolution and Proposition~\ref{exterior}
+give holomorphy in a neighborhood of $\rect$. A nonzero eigenvector in
+this harmonic forces $\cE_j(z)=0$ by Lemma~\ref{regularity} and the
+two endpoint conditions. We will use only this implication.
+
+Let $C$ interchange the two components. Then $CJC=-J$,
+$C\overline V C=V$. The map $U\mapsto C\overline U$ takes solutions
+at $z$ to solutions at $-\bar z$ with the same endpoint conditions.
+Uniqueness gives $F_\pm(r,-\bar z)=C\overline{F_\pm(r,z)}C$.
+In \eqref{det} both row and column permutations have positive sign, so
+\begin{equation}\label{sym}
+ \cE_j(-\bar z)=\overline{\cE_j(z)} .
+\end{equation}
+
+\subsection{Coordinates and initial errors}
+From now on unmarked matrix norms are spectral norms. A contour segment
+is enclosed in $z+\lambda\Delta$, $|\lambda|\le1$, with complex midpoint
+$z$ and real half-length $\Delta\ge0$. The initial enclosures use the
+circumscribed square. For fixed positive diagonal
+$S=\diag(s_1,s_2)$ change the Cauchy data to
+\begin{equation}\label{mom}
+ \vct{SU}{S^{-1}p},\qquad p=U'+\I bJrU/2 .
+\end{equation}
+This change has determinant one. At $R$ and $r_0$, respectively, the
+starting blocks are
+\[
+ \vct{S}{S^{-1}(D+T+\I bJR/2)},\qquad
+ \vct{S}{S^{-1}((j+1)I/r_0+\I bJr_0/2)} .
+\]
+For the first block take the error of Proposition~\ref{exterior}
+divided by $s_{\min}=\min_i s_i$.
+By \eqref{regbound} the second error is bounded by
+\[
+ \frac{am}{1-a(m/2+b)}
+ \left(\frac{\max_i s_i}{2}+
+ \frac{(j+1)/2+1+br_0^2/4}{r_0 s_{\min}}\right).
+\]
+These are errors in addition to the interval widths of the displayed
+blocks. In particular the factor $r_0^{-1}$ from the initial derivative
+is included.
+
+\section{Validated radial transfer}\label{sec:transfer}
+Write $r=x+hu$, $0\le u\le1$ with either sign of $h$.
+In the coordinates \eqref{mom} the generator in $u$ is
+\begin{equation}\label{generator}
+ h\mat{-\I bJr/2}{S^2}{S^{-1}A_*S^{-1}}{-\I bJr/2},
+ \quad
+ \begin{aligned}
+ A_*&=(1+\ell/r^2-b^2r^2/4)I-V\\
+ &\quad +(z+\lambda\Delta+\I b/2)J .
+ \end{aligned}
+\end{equation}
+Indeed differentiating $p$ first leaves $-\I bJr U'/2$,
+and substituting $U'=p-\I bJrU/2$ gives the negative quadratic term.
+We retain degree $N=18$ in $u$ and first order in $\lambda$ in the
+solution, with separate remainders.
+
+\subsection{A majorant for the potential}
+Put $a=1+x$, $L=h/a$, $\rho=|L|$. Translate the degree-50 polynomial
+before forming any series,
+\[
+ P_*(1-2/a+2w/a)+\kappa(b)=\sum_{n=0}^{50}p_nw^n,\qquad
+ w=\frac{Lu}{1+Lu}.
+\]
+This gives $Q_0(x+hu)$ on multiplying by $[a(1+Lu)]^{-\alpha}$.
+For real $u$ its conjugate has conjugate coefficients. With
+$M_n\ge|p_n|$ use the nonnegative coefficient majorant
+\begin{equation}\label{majorant}
+ m(u)=\frac{1}{a(1-\rho u)^2}
+    \sum_{n=0}^{50} M_n\left(\frac{\rho u}{1-\rho u}\right)^n .
+\end{equation}
+Indeed $|\alpha+k|\le 2+k$ for $k\ge0$, which bounds the binomial
+coefficients term by term. The test $\rho<1/2$ ensures convergence at
+one. Define
+\[
+ B_N=m(1)^2-\sum_{k=0}^{N}[u^k]m(u)^2,\qquad
+ e_*=\frac{e_0}{a-|h|}.
+\]
+The subtracted coefficients are from the \emph{same} positive series
+whose total is evaluated. Using the upper endpoint of the interval
+difference bounds the tail, even with cancellation. The omitted row
+norm of $V$ is at most $3[B_N+e_*(2m(1)+e_*)]$. The second term
+allows arbitrary profile errors satisfying \eqref{ds} along the step.
+There is no Taylor expansion of $g$.
+
+For the centrifugal term, with $\beta=|h/x|<1$, the omitted bound is
+\[
+ B_\ell=\frac{\ell}{x^2}
+ \frac{\beta^{N+1}((N+2)-(N+1)\beta)}{(1-\beta)^2}.
+\]
+This follows by summing $\sum_{k>N}(k+1)\beta^k$.
+The omitted block before scaling is Hermitian for real $u$. Hence the
+error in the generator has norm at most
+\begin{equation}\label{delta}
+ \delta=\frac{|h|}{s_{\min}^2}
+       \big\{B_\ell+3[B_N+e_*(2m(1)+e_*)]\big\}.
+\end{equation}
+
+\subsection{Defect and propagation}
+Write the retained generator as $A(u)+\lambda Z$,
+$A(u)=\sum_{i=0}^N A_i u^i$. Only the lower left block of $Z$ is
+nonzero, namely $h\Delta S^{-1}JS^{-1}$. Let
+$\nu=|h|\Delta/s_{\min}^2$. For the upper right and lower left
+blocks $B_i,C_i$ of $A_i$, take
+\[
+ \mu=\frac12\sum_{i=0}^N\norm{C_i+B_i^*}_\infty .
+\]
+The two diagonal blocks are skew-Hermitian. The off-diagonal entries
+of $C_i+B_i^*$ have equal moduli, so its induced one- and infinity-norms
+agree and dominate its spectral norm. Thus $\mu$ bounds the top
+eigenvalue of the Hermitian part of $A(u)$. By differentiating the
+squared norm, the exact evolution over any forward $u$ interval of
+length $v$ has norm at most $\exp(v(\mu+\nu+\delta))$. This applies
+also to integration towards smaller $r$.
+
+Seek a transfer polynomial $T(u)+\lambda Y(u)$ with
+$T_0=I_4$, $Y_0=0$ and coefficients, for $0\le n<N$,
+\begin{align*}
+ (n+1)T_{n+1}&=\sum_{i=0}^n A_iT_{n-i},\\
+ (n+1)Y_{n+1}&=ZT_n+\sum_{i=0}^n A_iY_{n-i}.
+\end{align*}
+The symbols $T,Y$ here are local to a transfer step. The integrated
+defect for the retained generator is bounded by
+\begin{equation}\label{defect}
+ \begin{aligned}
+ \mathcal D={}&
+ \frac{1}{N+1}\left(\nu\norm{T_N}+
+  \sum_{i=0}^N\norm{A_i}\sum_{k=N-i}^N(\norm{T_k}+\norm{Y_k})\right)\\
+ &+\nu\sum_{k=0}^N\frac{\norm{Y_k}}{k+1}.
+ \end{aligned}
+\end{equation}
+The first line bounds powers $u^N$ and above including $\lambda ZT_Nu^N$.
+The last sum accounts for the entire term $\lambda^2 ZY(u)$.
+The implementation uses Frobenius upper bounds in \eqref{defect}.
+Variation of constants gives error at most $\e^{\mu+\nu}\mathcal D$
+against the exact retained evolution. Duhamel's formula between the
+two exact evolutions costs at most
+$\int_0^1\e^{(1-u)(\mu+\nu+\delta)}\delta\e^{u(\mu+\nu)}\,\dd u$.
+Thus the true transfer differs from $T(1)+\lambda Y(1)$ by at most
+\begin{equation}\label{transfererror}
+ e_{\rm tr}=\e^{\mu+\nu+\delta}(\mathcal D+\delta).
+\end{equation}
+
+\subsection{Transport of planes}\label{sec:frames}
+The determinant \eqref{det} fixes a basis at each end, but we need not
+transport that basis as a rectangular interval matrix. Factor each
+exact basis in the coordinates \eqref{mom} as
+\begin{equation}\label{frame}
+ F\binom{I}{E}G,\qquad
+ E=\lambda L+E_*,\qquad \norm{E_*}\le q,\quad \norm E\le r_* .
+\end{equation}
+Here $F$ is $4$ by $4$ and $G$ is an invertible $2$ by $2$ matrix.
+We propagate the graph and the argument of $\det G$.
+For each frame, floating-point QR proposes dyadic entries.
+We check $\norm{F^*F-I}_{\rm F}<10^{-12}$ in Frobenius norm.
+Thus $\norm F,\norm{F^{-1}}\le c_F=1+2\cdot10^{-12}$ by the bounds
+on squared singular values. The code uses enclosed inverses.
+
+For clarity, the routine \texttt{sv} bounds the norm of a $2$ by $2$
+matrix $A$ by taking the square root of
+\[
+ (x+y+\sqrt{(x-y)^2+4w^2})/2,
+\]
+where $x,y$ bound the squared column norms from above and $w$ bounds
+the modulus of their inner product. This is monotone in all three
+nonnegative arguments by the variational formula for the comparison
+matrix with off-diagonal $w$. Dividing a lower bound for $|\det A|$
+by this upper bound for $\norm A$ gives a lower bound for its least
+singular value when the denominator is positive.
+
+Apply $F^{-1}$ to an initial block of Section~\ref{sec:matching},
+writing the result before the additional error as $\binom{A}{D}$.
+Let $e$ bound the additional error times $c_F$ and let
+$s\le\sigma_{\min}(A)$. Require $e<s$. Initially $G$ is the true upper
+block, $E$ is the lower block times its inverse, and we may take
+\[
+ L=0,\qquad q=r_*=(\norm D_{\rm F}+e)/(s-e).
+\]
+An allowance of $2\arcsin(e/s)$ about $\arg\det A$ covers the phase
+of $\det G$. Indeed both eigenvalues of the relative error are in the
+disc of radius $e/s$ about zero, and $1$ plus such a disc subtends
+half-angle $\arcsin(e/s)$.
+
+For one step, let $C_s=\diag(S_{\rm new}S_{\rm old}^{-1},
+S_{\rm new}^{-1}S_{\rm old})$ convert the old coordinates to the
+scales used on the step. Choose a new frame $F_+$ using the leading
+two columns of $T(1)C_sF$. Write
+\begin{equation}\label{block}
+ F_+^{-1}\big(T(1)+\lambda Y(1)\big)C_sF
+  =\mat A B D H+\lambda\mat{A_1}{B_1}{D_1}{H_1}.
+\end{equation}
+In \eqref{block} all letters denote local blocks. The additional
+error after multiplication by $\binom I E$ is at most
+$e=e_{\rm tr}c_F^2\norm{C_s}\sqrt{1+r_*^2}$.
+Denote the resulting true upper and lower blocks by $U_*,V_*$.
+Expanding the upper block gives
+\[
+ \norm{U_*-A}\le d:=e+\norm{A_1+BL}+\norm B q+\norm{B_1}r_* .
+\]
+Require $s\le\sigma_{\min}(A)$ with $s>d$. Then $G_+=U_*G$ is
+invertible. Accumulate $\arg\det A$ with angular error
+$2\arcsin(d/s)$. Take any dyadic $L_+$ approximating
+$(D_1+HL)A^{-1}$. Since
+$E_+-\lambda L_+=(V_*-\lambda L_+U_*)U_*^{-1}$, we can take
+\begin{equation}\label{graphupdate}
+ \begin{aligned}
+ q_+&=\frac{\norm D+\norm{D_1+HL-L_+A}+\norm H q+
+          \norm{H_1}r_*+e+\norm{L_+}d}{s-d},\\
+ r_{*,+}&=q_++\norm{L_+}.
+ \end{aligned}
+\end{equation}
+In particular the product of the newly chosen linear term with the
+upper block error is included. A final identity step puts both planes
+in the same coordinates at $r_m$.
+
+For reproducibility, the step proposal at radius $x$ is the smaller of
+$0.22x$ and
+\[
+ \frac{1.4}{0.46x+\sqrt{2+|z|+0.212x^2+\ell/x^2}} .
+\]
+Round down in units of $2^{-20}$ with at least one unit and stop at
+$r_m$ if closer. The direction is towards $r_m$. At the step midpoint
+$r$ the proposed $s_\epsilon$ is the fourth root of
+\[
+ \max\{0.8,\ |1+\ell/r^2-(br/2)^2+\epsilon(z+\I b/2)|\}.
+\]
+At initialization and the final coordinate change use the respective
+endpoint radii. Only positivity, exact dyadic endpoints, coverage,
+and the interval estimates enter the proof. Rounding a proposal has
+no bearing on their validity.
+
+\section{Separation and winding on the rectangle}\label{sec:count}
+
+\begin{proposition}[Certified count]\label{count}
+The two functions $\cE_0,\cE_1$ are nonzero on $\partial\rect$ and
+have respectively two and one zeros in $\rect$, counted with order.
+\end{proposition}
+\begin{proof}
+At the matching point join the first two columns of the two frames
+in regular, exterior order to obtain $M$. Join the remaining columns
+in the same order to obtain $N_*$.
+After removing the two nonzero factors $\det G_{\rr}$ and
+$\det G_{\ee}$, the determinant is
+$\det(M+N_*\diag(E_{\rr},E_{\ee}))$ by \eqref{frame}.
+For final radii $a,c$ compute
+\begin{equation}\label{eta}
+ \eta=\norm{M^{-1}N_*\diag(aI,cI)}_{\rm F}.
+\end{equation}
+The relative perturbation is the matrix inside the norm multiplied
+on the right by a block contraction. Thus if $\eta<1$, the local
+normalized determinant has modulus at least
+\begin{equation}\label{margin}
+ m_*=|\det M|(1-\eta)^4>0.
+\end{equation}
+These lower bounds depend on the local frames. The phase estimate
+for the analytically normalized $\cE_j$ includes both removed factors.
+
+Let $\xi_k$ be the four eigenvalues of the relative perturbation.
+Schur triangularization gives $\sum|\xi_k|^2\le\eta^2$, whence
+$\sum|\xi_k|\le2\eta$. By convexity on $[0,\eta]$,
+$\sum\arcsin|\xi_k|\le2\arcsin\eta$ (immediate also for $\eta=0$).
+This bounds the change from $\arg\det M$. For every computed
+determinant ball $B$ with midpoint $c_0$, require exclusion of zero
+and an upper bound $\rho<1$ for
+$\sup_{\zeta\in B}|\zeta-c_0|/|c_0|$. Use an enclosure of $\arg c_0$
+enlarged by $\arcsin\rho$, interpreted modulo $2\pi$ even across the
+negative real axis. The final angular radius includes the radius of
+the summed arguments as well as all perturbation allowances.
+
+\subsection*{Coverage and lift}
+The half-contour starts at $-33\I/8$. The successive displacement
+vectors and their repetition counts are
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Step & $1/4$ & $\I/4$ & $\I/8$ & $-1/8$ & $-1/16$ & $-1/32$ & $-1/64$\\
+Repetitions & 96 & 14 & 6 & 168 & 32 & 16 & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+These go right to $24-33\I/8$, up to $24+\I/8$, then left to $\I/8$.
+Each closed segment is contained in the disc with that diameter.
+All tests above concern the whole disc. For each accepted disc the
+argument is in an arc of center $c$ and radius $d<\pi/2$.
+For consecutive arcs with previous lifted center $c'$ and radius $d'$,
+find an integer $k$ satisfying
+\[
+ |c'-c-2k\pi|<d'+d<\pi .
+\]
+The integer is certified by interval division and the displayed test.
+It is unique. Since the two segments share an endpoint, continuity
+selects exactly this lift, with new center $c+2k\pi$. The image of a
+single segment stays in one lifted arc because its length in argument
+is confined modulo $2\pi$ to an arc shorter than a full turn.
+
+By \eqref{sym} both axial values are real. At either end of the lifted
+path test for a unique multiple of $\pi$ in the end arc by the same
+procedure with spacing $\pi$. The difference of these integer indices
+equals the winding on the full positively oriented rectangle.
+Indeed reflection reverses traversal and conjugation reverses the
+argument change, so the second half adds the same increment.
+
+\subsection*{Numerical inequalities}
+The verified bounds are as follows. Angles are in radians and slack
+means $\pi-d'-d$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Test & $j=0$ & $j=1$\\
+\midrule
+Accepted discs / attempts & $364/364$ & $364/364$\\
+Minimum $m_*$ greater than & 0.01278 & 0.26306\\
+Maximum arc radius less than & 1.37158 & 1.37235\\
+Minimum slack greater than & 0.46099 & 0.45883\\
+Full winding & 2 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, on the separate disc of radius $1/64$ about $24-2\I$,
+the respective lower bounds are $0.86367,0.85346$ and the angular
+radii are below $0.14115,0.14114$. The count uses the entire grid,
+with no bisections needed. The argument principle applied to
+\eqref{det} proves the proposition. In particular, the contour is for
+a holomorphic ODE determinant. It is allowed to cross the essential
+line of the operator.
+\end{proof}
+
+\section{From zeros to Riesz ranks}\label{sec:rank}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $\vQ=(Q,\bar Q)^{\tr}$. The symmetry vectors and eigenvalues
+are
+\begin{equation}\label{modes}
+ \begin{array}{c|ccc}
+  &\text{phase}&\text{translation}&\text{scaling}\\ \hline
+  Z&\I J\vQ&\partial_k\vQ\ (1\le k\le3)&D\vQ+(\I/b)J\vQ\\
+  z&0&-\I b&-2\I b .
+ \end{array}
+\end{equation}
+To check them, linearize the doubled profile equation with the second
+row multiplied by $-1$. The derivative is $H$. Phase rotation
+preserves the equation and spatial differentiation differentiates
+the coefficient of $x\cdot\nabla$, giving the first two identities.
+For $\vQ_s(x)=s\vQ(sx)$ the Laplacian and cubic terms scale by $s^3$,
+the other two by $s$. Differentiation at one therefore gives
+$HD\vQ=2J\vQ-2\I bD\vQ$, as in \cite[(6.33)--(6.34)]{Li}.
+Nonvanishing at zero and decay give nonzero vectors and independence
+of the three translation directions.
+
+These vectors are $O(r^{-1})$ with gradients $O(r^{-2})$ or better,
+by Lemma~\ref{decay}. A smooth dyadic cutoff of such a vector at
+radius $A\ge1$ has $L^2$ norm $O(A^{1/2})$ and $\Hs{1}$ norm
+$O(A^{-1/2})$. By interpolation its $\Hs{\sigma}$ norm is
+$O(A^{1/2-\sigma})$, dyadically summable. The distributional equations
+and the domain identification in Section~\ref{sec:domain} give
+operator-domain membership. All three eigenvalues are strictly inside
+$\rect$ and below the essential line.
+
+The radial eigenvalues $0,-2\I b$ give two distinct zeros of $\cE_0$,
+and $-\I b$ gives a zero of $\cE_1$ for each degree-one harmonic.
+Proposition~\ref{count} shows that these exhaust the respective counts
+and all are simple. Proposition~\ref{reduction} leaves no other
+sectors. Each matching kernel has dimension one, since rank at most
+two would make every cofactor of the four by four matrix vanish and
+hence force a zero derivative of its determinant.
+
+It remains to exclude generalized eigenvectors. Suppose
+$(H-z_0)Y=Z$ for a nonzero eigenvector $Z$. Project the chain onto
+one harmonic where $Z$ is nonzero. Write its two representations in
+the $U$ variable as $F_-(r,z_0)a$ and $F_+(r,z_0)c$. Then
+$\cM_j(z_0)v=0$ with $v=(a,-c)^{\tr}\ne0$. Differentiating the
+homogeneous equations in $z$ at $z_0$ gives particular solutions of
+the inhomogeneous equation for $Y$ on the two sides, namely
+$(\partial_z F_-)a$ and $(\partial_z F_+)c$ in the $U$ variable.
+The first has the regular endpoint behavior by the Volterra equation.
+The second has exterior energy by Proposition~\ref{exterior}.
+Lemma~\ref{regularity} gives the same conditions for $Y$.
+Subtracting the two particular solutions from the corresponding
+restrictions of $Y$ therefore leaves homogeneous solutions in the
+respective planes. Matching the value and derivative of $rY_j$
+gives a vector $w$ with
+\[
+ \cM_j(z_0)w=-\cM_j'(z_0)v .
+\]
+Since $\cM_j(z_0)$ has rank three its adjugate is $v l^{\tr}$ for a
+nonzero left null vector $l^{\tr}$, absorbing a constant into $l$.
+Jacobi's formula gives
+\[
+ \cE_j'(z_0)=l^{\tr}\cM_j'(z_0)v=-l^{\tr}\cM_j(z_0)w=0 ,
+\]
+contrary to simplicity. Thus the finite-dimensional Riesz spaces have
+no nontrivial Jordan blocks. Degree zero has multiplicity one and
+degree one multiplicity three. Together with \eqref{modes} this proves
+\eqref{spec}--\eqref{ranks}.
+\end{proof}
+
+\section{Computation and scope}\label{sec:verification}
+The accompanying directory \texttt{verify} contains the verifier.
+After acquisition of the pinned source by \texttt{fetch.py},
+\texttt{run\_all} runs the entire computation with Python optimization
+enabled. The fetcher checks the archive and two ancillary members by
+SHA-256. The verifier also compares all 51 pairs of rational numbers
+with the table in the article source. The main estimates use 120-bit
+Arb and Acb arithmetic in FLINT through \texttt{python-flint}
+(see \cite{Arb} for ball arithmetic). In all interval comparisons the
+entire enclosure must satisfy a strict test where strictness is claimed.
+The contour calculation makes 89,909 radial transfer steps in degree
+zero and 89,946 in degree one, excluding the extra tests and final
+coordinate changes.
+
+The calculation assumes correctness of the arithmetic libraries,
+their bindings and execution, and the implementation of the stated
+inequalities. It uses \cite[Theorem 1.4]{DS} without rechecking its
+fixed point argument. Floating-point QR, mesh and scale choices are
+proposals checked by the inequalities. No assumption on their accuracy
+or on a computed pointwise approximation to an eigenfunction is needed.
+The second degree-two calculation in the appendix checks an alternative
+comparison, leaving the contour calculation common to the proof.
+
+We make no assertion at $\sigma=1/2$ or about the spectrum above the
+essential line. The conclusion concerns the profile in \eqref{ds}.
+It neither classifies all cubic profiles nor supplies a numerical radius
+for Li's neighborhoods of data. The nonlinear conclusions use Li's
+theorems.
+
+\appendix
+\section{A polynomial comparison and failure tests}\label{sec:poly}
+The following additional certificate for $j=2$ uses no spline knots.
+It also gives independent checks of the signs in the angular calculation.
+Put $x=\log r$, $t=r/(1+r)$, $y=2t-1$, $\phi=-\log(1+r)/b$ and
+$U_\phi=\e^{\I\phi J}$. Write $S=U_\phi A U_\phi^*$ in
+\eqref{square}. Then the residual conjugated by $U_\phi$ is
+\begin{equation}\label{gauged}
+ \tfrac{25}4 I-r^2U_\phi^* W U_\phi
+   -\tfrac{1-y^2}{2}\partial_y A+\I\phi_x[A,J]-A^2,
+ \qquad \phi_x=-t/b .
+\end{equation}
+The matrix $A$ has equal real diagonals and a conjugate pair off the
+diagonal. The three real Chebyshev coefficient lists of degree 60
+in \texttt{S\_V.json} and \texttt{S\_B.json} specify these matrices
+exactly as dyadics. The sum of absolute coefficients of the real and
+imaginary parts of $A_{12}$ is verified by rational arithmetic to be
+less than five in either file.
+
+For this appendix take nominal values $b=b_*$ and $g=0$.
+Let $G=P_*(y)+\kappa(b_*)$, $H=(1-y^2)P_*'(y)/2$.
+The nominal gauged first rows after removing $t^2$ are
+\begin{align*}
+ V &: \ (2|G|^2,G^2),\\
+ B &: \ \big(-2[(1-2t)|G|^2+2\Re(\bar G H)],\\
+   &\hspace{34mm} -[1-2t+2\I(1-t)/b_*]G^2-2GH\big).
+\end{align*}
+These follow from \eqref{rows} on inserting $d=H-\alpha tG$.
+All entries of \eqref{gauged} are now polynomials over $\mathbb Q[\I]$.
+The routine \texttt{certify} in \texttt{riccati.py} translates each
+polynomial to the dyadic center of the current interval, then evaluates
+by Horner's rule on the centered interval with 400-bit balls.
+It bisects until the lower bound for the diagonal minus the modulus
+of the off-diagonal exceeds $0.0003$, aborting on unresolved depth.
+This verifies the nominal bounds $1.4<|G|<2.9$, $|H|<1.9$ by squared
+comparisons. For \eqref{gauged} the nominal lower bounds exceed
+$0.10217$ on 10 intervals for $V$ and $0.00733$ on 48 intervals for $B$.
+
+Here is the conversion to the true profile. With $\eta=1.3\cdot10^{-6}$
+the changes of $G,H$ to $q,rg'+H$ have moduli at most $\eta,\eta/2$,
+since $|\kappa'(b)|\le2D_1$ and \eqref{ds} holds.
+The changed moduli are below $3,2$ respectively. Put
+$m_0=6\eta$, $m_1=3\eta/2+2\eta$, $\omega=2\cdot10^{-10}$.
+Then $|G|^2,G^2$ change by at most $m_0$, and $\bar GH,GH$ by at
+most $m_1$. The reciprocal $1/b$ changes by less than $\omega$.
+A row bound for the resulting change of \eqref{gauged}, including
+the commutator and allowing the comparison matrix to be scaled by
+$1.1$ in a test, is
+\[
+ 2m_0+4m_1+3.2m_0+2m_1+2(9+5.5)\omega<0.000068.
+\]
+Here $2/b<2.2$ and $|1-2t|\le1$. The same bound dominates the change
+for $V$. Thus both comparisons remain positive on the full compactified
+interval. The spline estimate in Lemma~\ref{compare} supplies the
+specific constant $0.01$ used in the main argument.
+
+\subsection*{Strict violations and inconclusive enclosures}
+At $t=7/10$, with the full profile uncertainty, the largest eigenvalues
+of $r^2V,r^2B$ exceed $7.02,8.09$ respectively. At $y=0$ the least
+eigenvalue of the polynomial residual is below $-1$ in each altered
+test. These use $j=1$ with either comparison, reverse the sign of
+$\phi_x$ for $B$, or multiply its $A$ by $11/10$.
+Reversing the commutator sign in \eqref{identity} gives an upper
+eigenvalue of the altered $r^2B$ exceeding $13.40$ at $r=2$.
+Replacing the initial spline slope for $V$ by $10I$ gives a negative
+residual at $r=1/4$.
+
+Failure of a norm test alone gives no counterexample.
+The controls require rejection of an undersized tail ball and failure
+of the separation test at the symmetry modes. They also exercise a
+phase enclosure across the cut, a midpoint disc reaching zero and
+impossible or ambiguous lifts. The proof of the symmetry modes is
+\eqref{modes}, independent of these rejection tests.
+
+\clearpage
+\renewcommand{\bibliofont}{\small}
+\raggedright
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

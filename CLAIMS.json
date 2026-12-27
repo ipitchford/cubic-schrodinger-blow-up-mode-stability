@@ -1,0 +1,70 @@
+{
+ "schemaVersion": "1.0",
+ "release": "cubic-schrodinger-blow-up-mode-stability",
+ "version": "0.1.0-candidate",
+ "doi": "10.5281/zenodo.25698402",
+ "conceptDoi": "10.5281/zenodo.25698401",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed candidate; AI-assisted; computer-assisted proof; not peer reviewed; not formally verified",
+ "setting": "Focusing cubic NLS i u_t + Delta u + |u|^2 u = 0 on R^3. Self-similar profile Q solving Delta Q - Q + i b D Q + |Q|^2 Q = 0, D = 1 + x.grad, with b and Q in the Donninger-Schoerkhuber enclosure (Comm. Pure Appl. Math. 79 (2026), Theorem 1.4; arXiv:2406.16597v3; paper (2.1): |b - b_*| <= 1e-10, profile error e_0 = 1.2e-6). Linearized operator H = -J(L + I) + i b D, L = -Delta I - V, in the complex two-component formulation of Z. Li, arXiv:2304.02078v2, (1.22)-(1.23), on X_sigma = (H-dot^sigma(R^3))^2.",
+ "claims": [
+  {
+   "id": "theorem-1.1-full-mode-stability",
+   "paperLocation": "Theorem 1.1",
+   "statement": "Let delta_1 > 0 be as in Li, Lemma 4.3 and Proposition 4.5. For 0 < sigma - 1/2 < min{delta_1, 1e-4}, the discrete spectrum of H on X_sigma in {Im z < b(sigma - 1/2)} is exactly {0, -ib, -2ib}, and the Riesz projections have complex ranks 1, 3, 1. Hence Li's Assumption 1.2 holds for d = p = 3, with no restriction to radial perturbations.",
+   "evidence": "computer-assisted proof: written arguments (Sections 2-9) and the ball-arithmetic verifier in verify/ (1,738,225 checks, windings 2 and 1)"
+  },
+  {
+   "id": "corollary-1.2-li-theorems",
+   "paperLocation": "Corollary 1.2 and the normalization remark",
+   "statement": "For b, Q as in Donninger-Schoerkhuber Theorem 1.4, the conclusions of Li's Theorems 1.4 and 1.5 hold without a further spectral hypothesis: (a) Theorem 1.4, unique modulation parameters and self-similar blowup for every small H-dot^sigma perturbation, in the normalization (1.6); (b) Theorem 1.5(i), with sigma fixed before the finite-codimension manifold M_{sigma,R_1}; (c) Theorem 1.5(ii), a nonempty open set of H^1 data blowing up self-similarly. Theorem 1.1 verifies Assumption 1.2 for (a) and (c).",
+   "evidence": "Theorem 1.1 together with Li's theorems, used as published"
+  },
+  {
+   "id": "proposition-4.3-reduction",
+   "paperLocation": "Propositions 3.2 and 4.3",
+   "statement": "An energy (commutator) identity excludes eigenvectors with spherical-harmonic components of degree j >= 2 in the half-plane, and confines eigenvalues of degrees 0 and 1 to the interior of the rectangle R = [-24, 24] + i[-33/8, 1/8].",
+   "evidence": "written proof with interval estimates checked by verify/bounds.py and verify/riccati.py"
+  },
+  {
+   "id": "proposition-8.1-certified-count",
+   "paperLocation": "Proposition 8.1",
+   "statement": "The holomorphic matching determinants E_0 and E_1 are nonzero on the boundary of R and have respectively two zeros and one zero in R, counted with order.",
+   "evidence": "verify/contour.py and verify/matching.py: 364 accepted discs per degree, validated exterior graph and radial transfer"
+  }
+ ],
+ "notClaimed": [
+  "Not the first stability result for this profile: finite-codimension asymptotic stability is Li's (arXiv:2304.02078v2), as observed by Donninger and Schoerkhuber; full mode stability slightly above mass criticality is Li's (arXiv:2507.11248, arXiv:2507.11259). The contribution is full mode stability at d = p = 3 (critical index 1/2) and the removal of the finite-codimension restriction for this profile.",
+  "Nothing at sigma = 1/2, and nothing about the spectrum above the essential line.",
+  "No classification of all cubic self-similar profiles; the result concerns the profile in the enclosure (2.1).",
+  "No numerical radius for Li's neighbourhoods of initial data.",
+  "No recheck of the Donninger-Schoerkhuber fixed-point argument; Li's nonlinear theorems are used as published.",
+  "No formal verification; correctness of FLINT/Arb, python-flint, their execution and the implementation of the stated inequalities is assumed.",
+  "No priority beyond a bounded prior-art search of 27 December 2026."
+ ],
+ "dependencies": [
+  {
+   "work": "R. Donninger, B. Schoerkhuber, Self-similar blowup for the cubic Schroedinger equation, Comm. Pure Appl. Math. 79 (2026) 1831-1918",
+   "doi": "10.1002/cpa.70042",
+   "use": "existence and enclosure of the profile (Theorem 1.4); coefficient data of arXiv:2406.16597v3, acquired and hash-checked by verify/fetch.py"
+  },
+  {
+   "work": "Z. Li, On stability of self-similar blowup for mass supercritical NLS, arXiv:2304.02078v2",
+   "doi": "10.48550/arXiv.2304.02078",
+   "use": "functional setting, Assumption 1.2, and the nonlinear Theorems 1.4 and 1.5"
+  },
+  {
+   "work": "F. Johansson, Arb, IEEE Trans. Comput. 66 (2017)",
+   "doi": "10.1109/TC.2017.2690633",
+   "use": "ball arithmetic (FLINT 3.6.0 through python-flint 0.9.0)"
+  }
+ ],
+ "verification": {
+  "command": "PYTHON=/path/to/python ./verify.sh",
+  "expectedFinalCheckLine": "PASS 1738225/1738225 checks, 728 discs, windings 2 1",
+  "expectedOverall": "OVERALL verify: PASS",
+  "referenceWallTimeSeconds": 489.51
+ }
+}
