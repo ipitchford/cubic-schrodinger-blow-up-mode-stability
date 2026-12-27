@@ -10,7 +10,7 @@ B. Schörkhuber proved that such a self-similar profile exists, with a rigorous 
 Math. 79 (2026), doi:10.1002/cpa.70042; arXiv:2406.16597v3). Zexing Li's general theory (arXiv:2304.02078v2) gives
 its asymptotic stability for perturbations in a manifold of finite codimension, as Donninger and Schörkhuber noted.
 Li's stronger conclusions, stability for all small perturbations up to the symmetries of the equation, are conditional
-on a spectral hypothesis, his Assumption 1.2: below the essential line, the linearized operator must have no
+on a spectral hypothesis, Li's Assumption 1.2: below the essential line, the linearized operator must have no
 eigenvalues other than the three forced by the symmetries, with the multiplicities those symmetries predict.
 
 ## What this release proves
